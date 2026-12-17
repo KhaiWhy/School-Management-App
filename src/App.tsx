@@ -1,6 +1,8 @@
 import { Route, Routes } from 'react-router-dom';
 import { RequireAuth } from './auth/AuthContext';
 import Layout from './components/Layout';
+import PublicOrApp from './components/PublicOrApp';
+import { useDocumentTitle } from './lib/title';
 import { isConfigured } from './lib/supabase';
 import Activities from './pages/Activities';
 import Admin from './pages/Admin';
@@ -26,6 +28,11 @@ import Timetable from './pages/Timetable';
 
 export default function App() {
   if (!isConfigured) return <SetupNeeded />;
+  return <AppRoutes />;
+}
+
+function AppRoutes() {
+  useDocumentTitle();
 
   return (
     <Routes>
@@ -56,6 +63,8 @@ export default function App() {
         <Route path="merits" element={<Merits />} />
         <Route path="profile" element={<Profile />} />
         <Route path="more" element={<More />} />
+      </Route>
+      <Route element={<PublicOrApp />}>
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

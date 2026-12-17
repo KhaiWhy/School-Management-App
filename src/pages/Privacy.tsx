@@ -61,6 +61,8 @@ export default function Privacy() {
           <li>Failed sign-ins with a username, wrong admin passkeys and wrong class codes are logged with the time and the network address they came from, to stop guessing. These logs are deleted after a day.</li>
           <li>When the admin makes a teacher account, the email is kept on a short list for up to an hour while the account is made.</li>
         </ul>
+
+        <p className="privacy-back"><Link to="/login">Back to sign in</Link></p>
       </article>
     </main>
   );

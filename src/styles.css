@@ -2833,3 +2833,14 @@ button.more-link:hover {
   font-size: 15px;
   font-weight: 400;
 }
+
+/* Privacy: a way back at the end of the long page (phones). */
+.privacy-back {
+  margin-top: 32px;
+  font-weight: 600;
+}
+
+/* Login: who the app is for and how to get in, under the form. */
+.auth-who {
+  margin-top: 20px;
+}

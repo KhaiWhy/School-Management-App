@@ -168,6 +168,11 @@ export default function Login() {
           </button>
         </form>
       )}
+
+      <p className="auth-hint auth-who">
+        Students create an account, choose their school and join each class with the code from their teacher.
+        Teacher accounts are made by the school's admin.
+      </p>
     </AuthShell>
   );
 }
