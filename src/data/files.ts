@@ -1,4 +1,5 @@
 import { supabase, unwrap } from '../lib/supabase';
+import { FILE_TYPE_ERROR, uploadContentType } from './fileTypes';
 
 // One private bucket. Folders decide who may read (see the storage rules in the migration):
 //   <class_id>/materials/...              teacher uploads, whole class reads
@@ -6,9 +7,7 @@ import { supabase, unwrap } from '../lib/supabase';
 const BUCKET = 'class-files';
 export const MAX_FILE_MB = 20;
 
-// Same list as the bucket's allowed types (supabase/migrations/20261103020000_lock_helpers.sql).
-export const ACCEPTED_FILES =
-  '.pdf,.png,.jpg,.jpeg,.gif,.webp,.heic,.txt,.csv,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.odt,.odp,.ods,.zip';
+export { ACCEPTED_FILES } from './fileTypes';
 
 function safeName(name: string) {
   return name.replace(/[^\w.\-]+/g, '_').slice(-80) || 'file';
@@ -16,8 +15,10 @@ function safeName(name: string) {
 
 export async function uploadClassFile(folder: string, file: File): Promise<{ path: string; name: string }> {
   if (file.size > MAX_FILE_MB * 1024 * 1024) throw new Error(`Files can be up to ${MAX_FILE_MB} MB.`);
+  const contentType = uploadContentType(file.name, file.type);
+  if (!contentType) throw new Error(FILE_TYPE_ERROR);
   const path = `${folder}/${crypto.randomUUID()}-${safeName(file.name)}`;
-  unwrap(await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type || undefined }));
+  unwrap(await supabase.storage.from(BUCKET).upload(path, file, { contentType }));
   return { path, name: file.name };
 }
 
